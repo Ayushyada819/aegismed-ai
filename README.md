@@ -1,22 +1,34 @@
 # 🛡️ AegisMed AI — Universal Multimodal Clinical Intelligence & Medical Coding Platform
 
-**AegisMed AI** is an end-to-end healthcare AI platform that processes **Chest X-Rays, MRIs, CT Scans, and Pathology Lab Reports (Image/PDF)** to provide explainable visual diagnostics, HIPAA-compliant privacy protection, autonomous ICD-10 medical coding, and live hospital SQL analytics.
+**AegisMed AI** is an end-to-end healthcare AI platform that processes **Chest X-Rays, MRIs, CT Scans, and Blood/Pathology Lab Reports (Image & PDF)** to deliver explainable visual diagnostics, HIPAA-compliant privacy protection, autonomous ICD-10 medical coding, and live hospital SQL analytics.
 
-## 🏗️ System Architecture
-`Patient Scan / Lab Report (JPG/PNG/PDF)` ➔ `Auto-OCR (RapidOCR + PyMuPDF)` ➔ `HIPAA Privacy Shield (Microsoft Presidio)` ➔ `Multimodal Vision AI (PyTorch DenseNet121 + Grad-CAM & Gemini)` ➔ `ICD-10 RAG Coding Agent` ➔ `Hospital PDF Audit Report & SQLite Analytics`
+---
 
-## ✨ Key Features
-* **Universal Multimodal Intake:** Supports Chest X-Rays, MRIs, CT scans, and blood/pathology reports via automatic OCR text extraction.
-* **Zero-Leak HIPAA Privacy Guardrail:** Automatically masks patient names, phone numbers, dates, and sensitive PHI using **Microsoft Presidio** before LLM processing.
-* **Explainable Computer Vision (Grad-CAM):** Uses **PyTorch (`torchxrayvision` DenseNet121)** and **Grad-CAM** to generate visual attention heatmaps alongside top-5 condition probability charts.
-* **Autonomous ICD-10 Coding & Claim Risk Audit:** Matches imaging and clinical notes against ICD-10 guidelines to assign billing codes, estimate insurance claim denial risk, and export official hospital PDF reports.
-* **Interactive Clinical Co-Pilot & SQL Analytics:** Includes a context-aware clinical chat assistant and a live **SQLite** operations dashboard with an interactive SQL query console.
+## 🎯 Problem Statement
+Hospitals and healthcare revenue-cycle teams face two major bottlenecks:
+1. **Manual Medical Coding Errors:** Incorrect ICD-10 billing codes and missing clinical documentation cause millions of insurance claim rejections every year.
+2. **Patient Data Privacy Risks:** Sending raw doctor notes containing names, phone numbers, and IDs directly to external LLMs violates healthcare privacy standards (HIPAA).
 
-## 🚀 Local Setup
-```bash
-git clone https://github.com
-cd Aegismed-AI-
-python -m venv venv
-venv\Scripts\activate
-pip install -r requirements.txt
-streamlit run dashboard.py
+**AegisMed AI** solves both by redacting sensitive patient data locally, analyzing multimodal scans with visual proof, and autonomously verifying ICD-10 codes before claim submission.
+
+---
+
+## 🏗️ System Architecture & Workflow
+
+```text
+Patient Scan / Lab Report (JPG, PNG, PDF)
+       │
+       ▼
+1. Auto-OCR & Document Parser (RapidOCR + PyMuPDF)
+       │
+       ▼
+2. HIPAA Privacy Guardrail (Microsoft Presidio PHI/PII Redaction)
+       │
+       ▼
+3. Universal Multimodal Vision AI (PyTorch DenseNet121 + Grad-CAM & Gemini Vision)
+       │
+       ▼
+4. Autonomous ICD-10 Coding & Claim Risk Agent (RAG + LLM)
+       │
+       ▼
+5. Outputs: Grad-CAM Heatmap | Official PDF Audit Report | Clinical Co-Pilot Chat | SQLite Analytics
